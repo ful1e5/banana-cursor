@@ -26,24 +26,34 @@ names["Banana-Blue"]=$(with_version "The Blue Banana")
 names["Banana-Red"]=$(with_version "The Red Banana")
 
 # Run a command in the background and remember its PID, so that wait_all
-# below can wait for *every* job (and fail if any of them fails) instead of
-# only the last one launched.
+# below can wait for *every* job instead of only the last one launched.
 pids=()
 run_bg() {
 	"$@" &
 	pids+=($!)
 }
 
+# Wait for every job, collecting failures. A bare `wait` per PID would let
+# `set -e` abort on the first failure and orphan the remaining jobs, which
+# would keep writing themes/ and bin/ after the script had already failed.
 wait_all() {
-	local pid
+	local pid status=0
 	for pid in "${pids[@]}"; do
-		wait "$pid"
+		wait "$pid" || status=1
 	done
 	pids=()
+	if [[ $status -ne 0 ]]; then
+		echo "error: a background job failed; aborting before packaging" >&2
+		exit 1
+	fi
 }
 
-# Cleanup old builds
-rm -rf themes bin
+# Cleanup old builds. Clear bin/'s contents instead of removing the
+# directory itself, so bin/ may be a bind mount (the Docker fallback in
+# the Dockerfile mounts the host's bin/ at /app/bin).
+rm -rf themes
+mkdir -p bin
+find bin -mindepth 1 -delete
 
 # Building Banana XCursor binaries
 for key in "${colors[@]}"; do
@@ -64,7 +74,6 @@ for key in "${colors[@]}"; do
 done
 
 # Compressing Binaries
-mkdir -p bin
 cd themes || exit
 
 for key in "${colors[@]}"; do
