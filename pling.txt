@@ -8,7 +8,7 @@ Check [url=https://github.com/ful1e5/banana-cursor]README.md[/url] for installat
 Since the 'pling-factor' on the website has decreased and monthly payments are <500$, This project is now dependent on community funding and sponsorships. If you would like to help me maintain this project and my other open-source cursors actively, consider sponsoring just [i]1$/month[/i] or more on [url=https://github.com/sponsors/ful1e5]GitHub Sponsors[/url], I will gladly look into it and post your avatar in the README.
 
 [b]XCursor Sizes:[/b]
-16x16, 20x20, 22x22, 24x24, 28x28, 32x32, 40x40, 48x48, 56x56, 64x64, 72x72, 80x80, 88x88, 96x96
+16x16, 20x20, 22x22, 24x24, 28x28, 32x32, 40x40, 48x48, 56x56, 64x64, 72x72, 80x80, 88x88, 96x96, 128x128, 160x160, 192x192, 256x256
 
 [b]Windows Cursor Size:[/b]
 - 22,32,43,64,86,171 - Regular

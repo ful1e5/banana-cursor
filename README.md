@@ -41,6 +41,10 @@ A cursor was requested by [u/JMT37](https://www.reddit.com/user/JMT37/). It is t
 <kbd>80</kbd>
 <kbd>88</kbd>
 <kbd>96</kbd>
+<kbd>128</kbd>
+<kbd>160</kbd>
+<kbd>192</kbd>
+<kbd>256</kbd>
 
 ### Windows Cursor Size:
 
@@ -51,6 +55,7 @@ A cursor was requested by [u/JMT37](https://www.reddit.com/user/JMT37/). It is t
 |   64 |     42.666 → 43 |     51.2 → 52 |                64 |
 |   96 |              64 |     76.8 → 77 |                96 |
 |  128 |     85.333 → 86 |   102.4 → 103 |               128 |
+|  256 |    170.666 → 171 |     204.8 → 205 |               256 |
 
 ## Colors
 
