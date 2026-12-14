@@ -8,7 +8,13 @@ A cursor was requested by [u/JMT37](https://www.reddit.com/user/JMT37/). It is t
 
 -   All cursor's SVG files are found in [svg](./svg) directory or you can also find them on [Figma](https://www.figma.com/file/rL9ngfrDJbXqNW4pUESANY/banana-cursor?node-id=0%3A1).
 
+<!-- If you're interested, you can learn more about "sponsor-spotlight" on
+ https://dev.to/ful1e5/lets-give-recognition-to-those-supporting-our-work-on-github-sponsors-b00 -->
+
 ![shoutout-sponsors](https://sponsor-spotlight.vercel.app/sponsor?login=ful1e5)
+
+-   **2024-07-21**: [04eb3aa](https://github.com/ful1e5/banana-cursor/commit/04eb3aa80d76c3e27d2e5870de3cb57b19b69a61) Partitioned cursor build configuration into multiple files according to platform:
+    `build.toml` -> `configs/win_lg.build.toml`, `configs/win_rg.build.toml`, `configs/win_xl.build.toml`, `configs/x.build.toml`.
 
 ---
 
@@ -134,7 +140,7 @@ Run the `uninstall.bat` script packed with the `.zip` archive
 
 ### Build with Docker (recommended)
 
-The [Dockerfile](./Dockerfile) pins the whole toolchain (Node 20, Yarn classic, Python + clickgen) and produces the same artifacts as a native build — no host setup needed:
+The [Dockerfile](./Dockerfile) pins the toolchain versions (Node 20, Yarn classic 1.22.22, clickgen 2.2.5, Python from the base image) and produces the same artifacts as a native build — no host setup needed:
 
 ```bash
 git clone https://github.com/ful1e5/banana-cursor
@@ -143,7 +149,7 @@ docker build --output type=local,dest=./bin .   # artifacts land in ./bin
 # Podman works too: podman build --output type=local,dest=./bin .
 ```
 
-Without BuildKit artifact export, `docker build -t banana-cursor .` followed by `docker run --rm -v "$PWD/bin:/app/bin" banana-cursor` does the same. See [Installing Banana Cursor](#installing-banana-cursor) for the release archives.
+Without BuildKit artifact export, `docker build --target build -t banana-cursor .` followed by `docker run --rm -v "$PWD/bin:/app/bin" banana-cursor` does the same. See [Installing Banana Cursor](#installing-banana-cursor) for the release archives.
 
 ### Prerequisites (native build)
 

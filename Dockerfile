@@ -7,9 +7,10 @@
 # bin/{Banana,Banana-Green,Banana-Blue,Banana-Red}.tar.xz,
 # bin/banana-all.tar.xz, bin/*-Windows.zip and bin/bitmaps.zip.
 #
-# Without BuildKit artifact export:
+# Without BuildKit artifact export (--target build selects the builder
+# stage; a plain build would target the scratch export stage):
 #
-#   docker build -t banana-cursor .
+#   docker build --target build -t banana-cursor .
 #   docker run --rm -v "$PWD/bin:/app/bin" banana-cursor
 
 ARG CLICKGEN_VERSION=2.2.5
