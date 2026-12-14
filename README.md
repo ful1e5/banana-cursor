@@ -25,6 +25,8 @@ A cursor was requested by [u/JMT37](https://www.reddit.com/user/JMT37/). It is t
 
 ## Cursor Sizes
 
+Sizes go up to `256px` so themes stay sharp on HiDPI/4K displays at 150–300% scaling (the compositor picks the closest size). The SVG sources are resolution-independent, so no quality is lost at the largest sizes.
+
 ### Xcursor Sizes:
 
 <kbd>16</kbd>
@@ -41,6 +43,10 @@ A cursor was requested by [u/JMT37](https://www.reddit.com/user/JMT37/). It is t
 <kbd>80</kbd>
 <kbd>88</kbd>
 <kbd>96</kbd>
+<kbd>128</kbd>
+<kbd>160</kbd>
+<kbd>192</kbd>
+<kbd>256</kbd>
 
 ### Windows Cursor Size:
 
@@ -51,6 +57,7 @@ A cursor was requested by [u/JMT37](https://www.reddit.com/user/JMT37/). It is t
 |   64 |     42.666 → 43 |     51.2 → 52 |                64 |
 |   96 |              64 |     76.8 → 77 |                96 |
 |  128 |     85.333 → 86 |   102.4 → 103 |               128 |
+|  256 |    170.666 → 171 |     204.8 → 205 |               256 |
 
 ## Colors
 
@@ -88,17 +95,21 @@ You can download latest `stable` & `development` releases from
 **Installation:**
 
 ```bash
-tar -xvf Banana.tar.gz                   # extract `Banana.tar.gz`
+tar -xJvf Banana.tar.xz                  # extract `Banana.tar.xz` (or `banana-all.tar.xz` for all colours)
+mkdir -p ~/.icons                        # create the local icons directory if needed
 mv Banana ~/.icons/                      # Install to local users
-sudo mv Banana /usr/share/icons/         # Install to all users
+sudo mkdir -p /usr/share/icons/          # system-wide alternative:
+sudo mv Banana /usr/share/icons/
 ```
 
 **Uninstallation:**
 
 ```bash
-rm ~/.icons/Banana                       # Remove from local users
-sudo rm /usr/share/icons/Banana          # Remove from all users
+rm -rf ~/.icons/Banana                   # Remove from local users
+sudo rm -rf /usr/share/icons/Banana      # Remove from all users
 ```
+
+> Wayland compositors (GNOME, KDE, Hyprland, …) use the same Xcursor theme; the compositor selects the appropriate size, up to `256px`.
 
 #### Windows
 
@@ -127,24 +138,37 @@ Run the `uninstall.bat` script packed with the `.zip` archive
 
 ## Build From Source
 
-### Prerequisites
+### Build with Docker (recommended)
 
--   Python version 3.7 or higher
--   [clickgen](https://github.com/ful1e5/clickgen)>=2.2.5 (`pip install clickgen`)
--   [yarn](https://github.com/yarnpkg/yarn)
+The [Dockerfile](./Dockerfile) pins the toolchain versions (Node 20, Yarn classic 1.22.22, clickgen 2.2.5, Python from the base image) and produces the same artifacts as a native build — no host setup needed:
+
+```bash
+git clone https://github.com/ful1e5/banana-cursor
+cd banana-cursor
+docker build --output type=local,dest=./bin .   # artifacts land in ./bin
+# Podman works too: podman build --output type=local,dest=./bin .
+```
+
+Without BuildKit artifact export, `docker build --target build -t banana-cursor .` followed by `docker run --rm -v "$PWD/bin:/app/bin" banana-cursor` does the same. See [Installing Banana Cursor](#installing-banana-cursor) for the release archives.
+
+### Prerequisites (native build)
+
+-   Python 3.7.5 or higher
+-   [clickgen](https://github.com/ful1e5/clickgen) 2.2.5 (`pip install clickgen==2.2.5`)
+-   Node.js >= 16.16 (20 LTS recommended) and [yarn](https://github.com/yarnpkg/yarn) classic 1.x
 
 ### Quick start
 
-1. Install [build prerequisites](#prerequisites) on your system
+1. Install [build prerequisites](#prerequisites-native-build) on your system
 2. `git clone https://github.com/ful1e5/banana-cursor`
 3. `cd banana-cursor`
-4. `yarn install`
+4. `yarn install --frozen-lockfile`
 5. `yarn generate`
 6. See [Installing Banana Cursor](#installing-banana-cursor).
 
 ### Getting Started
 
-Once you have the [build prerequisites](#prerequisites) installed, You can personalize colors,
+Once you have the [build prerequisites](#prerequisites-native-build) installed, you can personalize colors,
 customize sizes, change target platforms, and more. This process involves using external tools,
 as this repository only contains SVG files and configuration for these tools:
 
@@ -185,7 +209,7 @@ npx cbmp render.json
 To build Windows cursor with size `16`:
 
 ```bash
-ctgen configs/x.build.toml -s 16 -p windows -d "bitmaps/Banana" -n "Banana" -c "The Banana XCursors with size 16"
+ctgen configs/win_xl.build.toml -s 16 -p windows -d "bitmaps/Banana" -n "Banana" -c "The Banana Windows Cursors with size 16"
 ```
 
 You can also customize output directory with `-o` option:
@@ -224,49 +248,26 @@ ctgen configs/x.build.toml -d "bitmaps/Banana-Hacker" -n "Banana-Hacker" -c "Gre
 
 Afterwards, Generated theme can be found in the `themes` directory.
 
-###### Banana Gruvbox
+Every colour scheme follows the same two steps — render with `cbmp`, then build all four platform configs with `ctgen`:
 
 ```bash
+# Example: Banana Gruvbox
 npx cbmp -d "svg" -o "bitmaps/Banana-Gruvbox" -bc "#282828" -oc "#EBDBB2"
 
-ctgen configs/x.build.toml -d "bitmaps/Banana-Gruvbox" -n "Banana-Gruvbox" -c "Groovy Banana XCursors."
+ctgen configs/x.build.toml      -d "bitmaps/Banana-Gruvbox" -n "Banana-Gruvbox" -c "Groovy Banana XCursors."
 ctgen configs/win_rg.build.toml -d "bitmaps/Banana-Gruvbox" -n "Banana-Gruvbox" -c "Groovy Banana Windows Regular Cursors."
 ctgen configs/win_lg.build.toml -d "bitmaps/Banana-Gruvbox" -n "Banana-Gruvbox" -c "Groovy Banana Windows Large Cursors."
 ctgen configs/win_xl.build.toml -d "bitmaps/Banana-Gruvbox" -n "Banana-Gruvbox" -c "Groovy Banana Windows Extra Large Cursors."
 ```
 
-###### Banana Solarized Dark
+Substituting the name and colours gives the other schemes:
 
-```bash
-npx cbmp -d "svg" -o "bitmaps/Banana-Solarized-Dark" -bc "#002b36" -oc "#839496"
-
-ctgen configs/x.build.toml -d "bitmaps/Banana-Solarized-Dark" -n "Banana-Solarized-Dark" -c "Solarized Dark Banana XCursors."
-ctgen configs/win_rg.build.toml -d "bitmaps/Banana-Solarized-Dark" -n "Banana-Solarized-Dark" -c "Solarized Dark Banana Windows Regular Cursors."
-ctgen configs/win_lg.build.toml -d "bitmaps/Banana-Solarized-Dark" -n "Banana-Solarized-Dark" -c "Solarized Dark Banana Windows Large Cursors."
-ctgen configs/win_xl.build.toml -d "bitmaps/Banana-Solarized-Dark" -n "Banana-Solarized-Dark" -c "Solarized Dark Banana Windows Extra Large Cursors."
-```
-
-###### Banana Solarized Light
-
-```bash
-npx cbmp -d "svg" -o "bitmaps/Banana-Solarized-Light" -bc "#839496" -oc "#002b36"
-
-ctgen configs/x.build.toml -d "bitmaps/Banana-Solarized-Light" -n "Banana-Solarized-Light" -c "Solarized Light Banana XCursors."
-ctgen configs/win_rg.build.toml -d "bitmaps/Banana-Solarized-Light" -n "Banana-Solarized-Light" -c "Solarized Light Banana Windows Regular Cursors."
-ctgen configs/win_lg.build.toml -d "bitmaps/Banana-Solarized-Light" -n "Banana-Solarized-Light" -c "Solarized Light Banana Windows Large Cursors."
-ctgen configs/win_xl.build.toml -d "bitmaps/Banana-Solarized-Light" -n "Banana-Solarized-Light" -c "Solarized Light Banana Windows Extra Large Cursors."
-```
-
-###### Banana Dracula
-
-```bash
-npx cbmp -d "svg" -o "bitmaps/Banana-Dracula" -bc "#282a36" -oc "#f8f8f2"
-
-ctgen configs/x.build.toml -d "bitmaps/Banana-Dracula" -n "Banana-Dracula" -c "Dracula Banana XCursors."
-ctgen configs/win_rg.build.toml -d "bitmaps/Banana-Dracula" -n "Banana-Dracula" -c "Dracula Banana Windows Regular Cursors."
-ctgen configs/win_lg.build.toml -d "bitmaps/Banana-Dracula" -n "Banana-Dracula" -c "Dracula Banana Windows Large Cursors."
-ctgen configs/win_xl.build.toml -d "bitmaps/Banana-Dracula" -n "Banana-Dracula" -c "Dracula Banana Windows Extra Large Cursors."
-```
+| Scheme              | `-bc`       | `-oc`       |
+| ------------------- | ----------- | ----------- |
+| Banana Gruvbox      | `#282828`   | `#EBDBB2`   |
+| Banana Solarized Dark  | `#002b36` | `#839496`   |
+| Banana Solarized Light | `#839496` | `#002b36`   |
+| Banana Dracula      | `#282a36`   | `#f8f8f2`   |
 
 ## Testing Cursor
 
@@ -283,8 +284,8 @@ Bugs should be reported [here](https://github.com/ful1e5/banana-cursor/issues) o
 
 ## Getting Help
 
-You can create a **issue**, I will help you.
+You can create an **issue**, I will help you.
 
 ## Contributing
 
-Check [CONTRIBUTING.md](CONTRIBUTING.md), any suggestions for features and contributions to the continuing code masterelopment can be made via the issue tracker or code contributions via a `Fork` & `Pull requests`.
+Check [CONTRIBUTING.md](CONTRIBUTING.md), any suggestions for features and contributions to the continuing development can be made via the issue tracker or code contributions via a `Fork` & `Pull requests`.

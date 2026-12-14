@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [unreleased]
 
+### Added
+
+-   Cursor sizes up to `256px` (X11 adds 128/160/192/256, Windows adds the 256 tier) for HiDPI displays
+-   `Dockerfile` for a reproducible, pinned-toolchain build (`docker build --output type=local,dest=./bin .`)
+
+### Fixed
+
+-   `build.sh` now waits for all parallel jobs and fails fast instead of allowing partial archives; dead `get_config_file` helper removed
+-   Windows Large tier corrected from `78` to `77` (`96 × 4/5 = 76.8 → 77`), matching the documented size table
+-   README install/build instructions (archive names, wrong Windows example config, Docker quick-start)
+
 ### Issue Fixes
 
 -   Fix #3

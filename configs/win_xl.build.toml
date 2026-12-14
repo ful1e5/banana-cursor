@@ -11,7 +11,7 @@ platforms = 'windows'
 
 [cursors]
 [cursors.fallback_settings]
-win_sizes = [32, 48, 64, 96, 128]
+win_sizes = [32, 48, 64, 96, 128, 256]
 x_hotspot = 128
 y_hotspot = 128
 win_delay = 1

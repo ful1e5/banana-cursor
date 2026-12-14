@@ -11,7 +11,7 @@ platforms = 'windows'
 
 [cursors]
 [cursors.fallback_settings]
-win_sizes = ["26:32", "39:48", "52:64", "78:96", "103:128"]
+win_sizes = ["26:32", "39:48", "52:64", "77:96", "103:128", "205:256"]
 x_hotspot = 128
 y_hotspot = 128
 win_delay = 1
@@ -68,7 +68,7 @@ win_name = 'Grabbing'
 png = 'left_ptr_watch-*.png'
 x_hotspot = 52
 y_hotspot = 50
-win_sizes = "78:96"
+win_sizes = "77:96"
 win_name = 'Work'
 
 [cursors.pencil]
@@ -101,7 +101,7 @@ win_name = 'Vert'
 png = 'wait-*.png'
 x_hotspot = 50
 y_hotspot = 52
-win_sizes = "78:96"
+win_sizes = "77:96"
 win_name = 'Busy'
 
 [cursors.xterm]
